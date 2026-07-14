@@ -1,0 +1,25 @@
+services:
+  - type: cron
+    name: ai-news-digest
+    runtime: python
+    plan: free
+    schedule: "30 3 * * *"  # 03:30 UTC = 9:00am IST daily
+    buildCommand: pip install -r requirements.txt
+    startCommand: python main.py
+    envVars:
+      - key: TWILIO_ACCOUNT_SID
+        sync: false
+      - key: TWILIO_AUTH_TOKEN
+        sync: false
+      - key: TWILIO_WHATSAPP_FROM
+        sync: false
+      - key: RECIPIENT_WHATSAPP_NUMBER
+        sync: false
+      - key: ANTHROPIC_API_KEY
+        sync: false
+      - key: FEED_URLS
+        sync: false
+      - key: MAX_ITEMS_PER_FEED
+        value: "3"
+      - key: MAX_FEED_AGE_HOURS
+        value: "36"
